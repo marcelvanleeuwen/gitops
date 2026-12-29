@@ -1,0 +1,30 @@
+# PostgreSQL for JournalApp. CloudNativePG makes the secret journal-db-app with the connection string.
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: journal-db
+  annotations:
+    # Flux never deletes the database, also not when this file disappears.
+    kustomize.toolkit.fluxcd.io/prune: disabled
+spec:
+  instances: 1
+  imageName: ghcr.io/cloudnative-pg/postgresql:18.6-minimal-trixie
+  # One node: the database may restart in place during maintenance.
+  enablePDB: false
+  bootstrap:
+    initdb:
+      database: journal
+      owner: journal
+  storage:
+    size: 5Gi
+    storageClass: local-path
+  postgresql:
+    parameters:
+      shared_buffers: 64MB
+      max_connections: "50"
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      memory: 512Mi
