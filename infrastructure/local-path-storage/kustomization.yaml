@@ -1,0 +1,19 @@
+# Storage on the disk of the node. local-path-storage.yaml is an unchanged copy of
+# https://github.com/rancher/local-path-provisioner/blob/v0.0.39/deploy/local-path-storage.yaml
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - local-path-storage.yaml
+patches:
+  # Default class, and keep the data on disk when a volume claim is deleted.
+  - target:
+      kind: StorageClass
+      name: local-path
+    patch: |
+      apiVersion: storage.k8s.io/v1
+      kind: StorageClass
+      metadata:
+        name: local-path
+        annotations:
+          storageclass.kubernetes.io/is-default-class: "true"
+      reclaimPolicy: Retain
