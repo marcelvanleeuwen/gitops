@@ -4,3 +4,6 @@ namespace: journalapp
 resources:
   - namespace.yaml
   - database.yaml
+  - journal-env.sops.yaml
+  - app.yaml
+  - backup.yaml
