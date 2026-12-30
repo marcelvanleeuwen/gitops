@@ -57,13 +57,13 @@ spec:
             capabilities:
               drop: [ALL]
 ---
-# The reverse proxy with HTTPS points to http://192.168.5.220
+# The reverse proxy with HTTPS points to http://192.168.8.220
 apiVersion: v1
 kind: Service
 metadata:
   name: journalapp
   annotations:
-    metallb.io/loadBalancerIPs: 192.168.5.220
+    metallb.io/loadBalancerIPs: 192.168.8.220
 spec:
   type: LoadBalancer
   selector:
