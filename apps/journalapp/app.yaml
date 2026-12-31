@@ -21,7 +21,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: journalapp
-          image: ghcr.io/marcelvanleeuwen/journalapp:main-3-c9f425b
+          image: ghcr.io/marcelvanleeuwen/journalapp:main-4-fbb246b
           ports:
             - name: http
               containerPort: 3000
