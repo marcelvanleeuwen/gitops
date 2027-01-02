@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: portfolioapp
+  annotations:
+    # Deleting the namespace would delete the database.
+    kustomize.toolkit.fluxcd.io/prune: disabled
