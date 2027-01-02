@@ -41,7 +41,10 @@ function askHidden(question) {
       for (const char of chunk) {
         if (char === "\r" || char === "\n") return done();
         if (char === "\u0003" || char === "\u0004") return done(new Error("Stopped, nothing changed."));
-        if (char === "\u007f" || char === "\b") text = text.slice(0, -1);
+        // Arrow keys and other special keys start with ESC: they would silently end up in the password.
+        if (char === "\u001b") return done(new Error("Do not use arrow keys or other special keys, nothing changed."));
+        if (char === "\u0015") text = ""; // Ctrl+U clears what was typed
+        else if (char === "\u007f" || char === "\b") text = text.slice(0, -1);
         else if (char >= " ") text += char;
       }
     };
@@ -60,7 +63,8 @@ try {
   secret.stringData.APP_PASSWORD_HASH = `scrypt:${salt.toString("hex")}:${key.toString("hex")}`;
 
   writeFileSync(join(root, file), sops(["encrypt", "--filename-override", file, "--input-type", "json", "--output-type", "yaml", "/dev/stdin"], JSON.stringify(secret)));
-  console.log(`\nThe new password is encrypted in ${file}. It works after a push to GitHub and a restart of the app.`);
+  console.log(`\nThe new password is encrypted in ${file}. It works after a push to GitHub, when Flux has applied it,`);
+  console.log("and a restart of the app: kubectl -n portfolioapp rollout restart deploy/portfolioapp");
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;
