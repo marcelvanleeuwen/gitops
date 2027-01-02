@@ -21,7 +21,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: portfolioapp
-          image: ghcr.io/marcelvanleeuwen/portfolioapp:main-1-5812bb6
+          image: ghcr.io/marcelvanleeuwen/portfolioapp:main-2-0f5edd7
           ports:
             - name: http
               containerPort: 3000
